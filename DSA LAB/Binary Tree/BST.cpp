@@ -218,6 +218,54 @@ int min(Node *root)
     }
     return root->data;
 }
+void freeBST(Node *root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    free(root->left);
+    free(root->right);
+    delete root;
+}
+void storeInorder(Node *root, int *arr, int &idx)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+    storeInorder(root->left, arr, idx);
+    arr[idx++] = root->data;
+    storeInorder(root->right, arr, idx);
+}
+Node *BuildBalancedBST(int *arr, int l, int h)
+{
+    if (l > h)
+    {
+        return NULL;
+    }
+    int mid = l + (h - l) / 2;
+    Node *root = new Node(arr[mid]);
+    root->left = BuildBalancedBST(arr, l, mid - 1);
+    root->right = BuildBalancedBST(arr, mid + 1, h);
+    return root;
+}
+
+Node *BalancedBST(Node *root)
+{
+    int n = leaf(root) + Internal(root);
+    if (n == 0)
+    {
+        return NULL;
+    }
+
+    int *arr = new int[n];
+    int idx = 0;
+    storeInorder(root, arr, idx);
+    root = BuildBalancedBST(arr, 0, n - 1);
+    delete[] arr;
+    return root;
+}
 int main()
 {
     int arr[] = {3, 1, 5, 4, 6, 2};
@@ -262,4 +310,19 @@ int main()
     cout << "Internal Nodes: " << Internal(root) << endl;
     cout << "Maximun of Nodes: " << max(root) << endl;
     cout << "Minimum: " << min(root) << endl;
+    Node *root3 = new Node(4);
+
+    root3->left = new Node(3);
+    root3->left->left = new Node(2);
+    root3->left->left->left = new Node(1);
+
+    root3->right = new Node(5);
+    root3->right->right = new Node(6);
+    root3->right->right->right = new Node(7);
+    cout << endl;
+    levelOrder(root3);
+    root3 = BalancedBST(root3);
+      cout << endl;
+    levelOrder(root3);
+    cout << endl;
 }
