@@ -1,0 +1,96 @@
+
+include Irvine32.inc
+mergeSort proto,parr:ptr dword,l:dword,r:dword
+merge proto,parr1:ptr dword,l1:dword,m1:dword,r1:dword
+.data
+
+arr dword 9, 2, 7, 1
+     dword 5, 8, 3, 6
+     dword 4, 0, 11, 10
+
+cols = 4
+row = 3
+arrS = row*cols
+msg byte "Bfore insertion Sort: ",0
+msg1 byte "After insertion Sort: ",0
+
+.code
+main proc
+mov edx,offset msg
+call writestring
+call crlf
+call printArray
+
+
+
+mov edx,offset msg1
+call writestring
+call crlf
+call printArray
+
+
+    exit
+main endp 
+merge proc,parr1:ptr dword,l1:dword,m1:dword,r1:dword
+local i:dword,j:dword,k:dword
+local temp[100]:dword
+mov eax,l1
+mov i,l1
+mov eax,m1+1
+mov j,eax
+mov eax,0
+mov k,eax
+
+_while:
+
+
+
+done:
+ret
+merge endp
+mergeSort proc uses eax ebx ecx edx esi edi, parr:ptr dword,l:dword,r:dword
+local mid:dword
+
+mov edx,l
+cmp edx,r
+jae done
+
+; mid = l + (r-l)/2
+mov eax,r
+sub eax,l
+xor edx,edx
+mov ebx,2
+div ebx
+add eax,l
+mov mid,eax
+
+
+invoke mergeSort,parr,l,mid-1
+mov eax,mid
+inc eax
+invoke mergeSort,parr,eax,r
+invoke merge,parr,l,mid,r
+
+done:
+ret
+mergeSort endp
+printArray proc
+mov esi,offset arr
+mov ecx,row
+printrow:
+push ecx
+mov ecx,cols
+printCol:
+mov eax,[esi]
+call writedec
+mov al,' '
+call writechar
+add esi,type arr
+loop printCol
+pop ecx
+call crlf
+loop printrow
+ret
+printArray endp
+
+end main

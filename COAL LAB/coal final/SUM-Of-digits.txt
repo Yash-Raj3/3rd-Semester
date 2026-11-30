@@ -1,0 +1,44 @@
+
+include Irvine32.inc
+.data
+msg byte "Enter number: ",0
+num dword ?
+
+.code
+main proc
+mov edx,offset msg
+call writestring
+call readint
+mov num,eax
+push eax
+call SUMD
+
+call writedec
+
+    exit
+main endp 
+
+SUMD proc
+enter 0,0
+mov eax,[ebp+8]
+cmp eax,0
+ja newA
+mov eax,0
+jmp done
+newA:
+xor edx,edx
+mov ebx,10
+cdq 
+idiv ebx
+push edx
+push eax
+call SUMD
+
+add eax,[ebp+12]
+
+done:
+leave 
+ret 4
+SUMD endp
+
+end main

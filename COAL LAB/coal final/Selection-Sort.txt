@@ -1,0 +1,85 @@
+
+include Irvine32.inc
+selection proto,parr:ptr dword,s:dword
+.data
+
+arr dword 9, 2, 7, 1
+     dword 5, 8, 3, 6
+     dword 4, 0, 11, 10
+
+cols = 4
+row = 3
+arrS = row*cols
+msg byte "Bfore selection Sort: ",0
+msg1 byte "After selection Sort: ",0
+
+.code
+main proc
+mov edx,offset msg
+call writestring
+call crlf
+call printArray
+
+
+invoke selection,addr arr,arrS
+
+mov edx,offset msg1
+call writestring
+call crlf
+call printArray
+
+
+    exit
+main endp 
+selection proc uses eax edx ebx esi ecx, parr :ptr dword,s:dword
+mov esi,parr
+mov ecx,0
+outer:
+mov eax,s
+dec eax
+cmp ecx,eax
+jae done
+; minIDx = ecx 
+mov ebx,ecx
+mov edx,ecx ; j = i
+inc edx;j= i+1
+inner:
+mov eax,s
+cmp edx,eax ;j<size
+jae nextR
+mov eax,[esi+edx*4] 
+cmp eax, [esi+ebx*4]
+jae skip
+mov ebx,edx
+skip:
+inc edx
+jmp inner
+nextR:
+mov eax,[esi+ecx*4]
+xchg eax,[esi+ebx*4]
+mov [esi+ecx*4],eax
+inc ecx
+jmp outer
+done:
+ret
+selection endp
+printArray proc
+mov esi,offset arr
+mov ecx,row
+printrow:
+push ecx
+mov ecx,cols
+printCol:
+mov eax,[esi]
+call writedec
+mov al,' '
+call writechar
+add esi,type arr
+loop printCol
+pop ecx
+call crlf
+loop printrow
+ret
+printArray endp
+
+end main

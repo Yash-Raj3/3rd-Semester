@@ -1,0 +1,57 @@
+
+include Irvine32.inc
+
+.data
+
+arr dword 9, 2, 7, 1
+
+msg byte "Bfore Bubble Sort: ",0
+msg1 byte "After Bubble Sort: ",0
+.code
+main proc
+mov edx,offset msg
+call writestring
+call printArray
+
+
+mov ecx,lengthof arr-1
+outer:
+push ecx
+mov esi,offset arr
+inner:
+mov eax,[esi]
+cmp eax,[esi+4]
+jle next
+xchg eax,[esi+4]
+mov [esi],eax
+next:
+add esi,type arr
+loop inner
+pop ecx
+loop outer
+
+call crlf
+mov edx,offset msg1
+call writestring
+call printArray
+
+
+
+
+    exit
+main endp 
+
+printArray proc
+mov esi,offset arr
+mov ecx,lengthof arr
+printB:
+mov eax,[esi]
+call writedec
+mov al,' '
+call writechar
+add esi,type arr
+loop printB
+ret
+printArray endp
+
+end main

@@ -53,10 +53,11 @@ public:
                 {
                     min = j;
                 }
+            }
                 int temp = arr[i];
                 arr[i] = arr[min];
                 arr[min] = temp;
-            }
+            
         }
     }
     void insertion_sort()
