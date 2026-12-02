@@ -1,0 +1,111 @@
+
+include Irvine32.inc
+ColSum proto,parr1:ptr dword,r2:dword,c2:dword
+RowSum proto,parr:ptr dword,r1:dword,c1:dword
+.data
+arr DWORD 20,30,40
+           DWORD 15,25,30
+           DWORD 10,20,25
+           DWORD 40,30,20
+row = 4
+col = 3
+sumOFR dword row dup(?)
+sumOFC dword col dup(?)
+.code
+main proc
+
+invoke RowSum,addr arr,row,col
+mov esi,offset sumOFR
+mov ecx,lengthof sumOFR
+
+l1:
+mov eax,[esi]
+call writedec
+mov al,' '
+call writechar
+add esi,type sumOFR
+loop l1
+call crlf
+invoke ColSum,addr arr,row,col 
+mov esi,offset sumOFC
+mov ecx,lengthof sumOFC
+l2:
+mov eax,[esi]
+call writedec
+mov al,' '
+call writechar
+add esi,type sumOFR
+loop l2
+
+
+
+
+    exit
+main endp 
+RowSum proc,parr:ptr dword,r1:dword,c1:dword
+local sum:dword
+mov eax,0
+mov sum,eax
+mov esi,parr
+mov ecx,0
+outer:
+cmp ecx,r1 ;i
+jae done
+mov edx,0;j
+inner:
+cmp edx,c1
+jae nextR
+mov eax,ecx 
+imul eax,c1
+add eax,edx
+shl eax,2
+
+mov ebx,[esi+eax]
+add sum,ebx
+inc edx
+jmp inner
+nextR:
+mov eax,ecx
+mov ebx,sum
+mov sumOFR[eax*4],ebx
+inc ecx
+mov sum,0
+jmp outer
+done:
+ret
+RowSum endp
+
+
+ColSum proc,parr1:ptr dword,r2:dword,c2:dword
+local sum:dword
+
+mov sum,0
+mov esi,parr1
+mov ecx,0
+outer:
+cmp ecx,c2 ;j
+jae done
+mov edx,0;i
+inner:
+cmp edx,r2
+jae nextR
+mov eax,edx
+imul eax,c2
+add eax,ecx
+shl eax,2
+
+mov ebx,[esi+eax]
+add sum,ebx
+inc edx
+jmp inner
+nextR:
+mov eax,ecx
+mov ebx,sum
+mov sumOFC[eax*4],ebx
+inc ecx
+mov sum,0
+jmp outer
+done:
+ret
+ColSum endp
+end main

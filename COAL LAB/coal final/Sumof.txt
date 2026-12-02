@@ -1,0 +1,121 @@
+include irvine32.inc
+.data 
+MAX EQU 6
+a1 byte MAX dup(?)
+a2 word MAX dup(?)
+a3 dword MAX dup(?)
+
+msg1 byte "Enter Numbers for A1",0
+msg2 byte "Enter Numbers for A2",0
+msg3 byte "Enter Numbers for A3",0
+msg4 byte "Sum of A1: ",0
+msg5 byte "Sum of A2: ",0
+msg6 byte "Sum of A3: ",0
+
+
+
+msg byte "Enter value ",0
+
+
+
+.code 
+main proc
+
+call sum1
+
+
+    exit
+main ENDP
+
+sum1 proc
+mov edx,offset msg1
+call writestring
+call crlf
+mov ecx,MAX
+mov esi, offset a1
+mov ebx,0
+mov edi,1
+l1:
+mov edx,offset msg
+call writestring 
+mov eax,edi
+call writedec
+mov al,':'
+call writechar
+inc edi
+call readint 
+mov [esi],al
+add ebx,eax
+add esi,type a1
+loop l1
+mov edx,offset msg4
+call writestring
+mov eax,ebx
+call writedec
+call crlf
+call sum2
+ret 
+sum1 endp
+
+sum2 proc
+mov edx,offset msg2
+call writestring
+call crlf
+mov ecx,MAX
+mov esi, offset a2
+mov ebx,0
+mov edi,1
+l1:
+mov edx,offset msg
+call writestring 
+mov eax,edi
+call writedec
+mov al,':'
+call writechar
+inc edi
+call readint 
+mov [esi],al
+add ebx,eax
+add esi,type a2
+loop l1
+mov edx,offset msg5
+call writestring
+mov eax,ebx
+call writedec
+call crlf
+call sum3
+ret
+sum2 endp
+
+sum3 proc
+mov edx,offset msg3
+call writestring
+call crlf
+mov ecx,MAX
+mov esi, offset a3
+mov ebx,0
+mov edi,1
+l1:
+mov edx,offset msg
+call writestring 
+mov eax,edi
+call writedec
+mov al,':'
+call writechar
+inc edi
+call readint 
+mov [esi],al
+add ebx,eax
+add esi,type a3
+loop l1
+mov edx,offset msg6
+call writestring
+mov eax,ebx
+call writedec
+ret 
+sum3 endp
+
+
+
+  END main
+ 

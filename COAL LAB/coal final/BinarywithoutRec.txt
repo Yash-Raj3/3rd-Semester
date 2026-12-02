@@ -1,0 +1,69 @@
+
+include Irvine32.inc
+binarysearch proto,parr:ptr dword , n:dword, key:dword
+.data
+arr DWORD 1, 2, 3, 4, 5, 6, 7, 8
+msg byte "Enter number to Search: ",0
+msg1 byte "Number Found",0
+msg2 byte "Number Not Found",0
+k dword ?
+l dword ?
+.code
+main proc
+mov edx,OFFSET msg
+call WriteString
+call readint
+mov k,eax
+mov eax,lengthof arr
+mov l,eax
+invoke binarysearch,addr arr,l,k
+cmp eax,-1
+je notF
+mov edx,OFFSET msg1
+jmp print
+notF:
+mov edx,OFFSET msg2
+print:
+call writeString
+call writedec
+
+
+
+
+    exit
+main endp 
+binarysearch proc uses ecx esi ebx,parr:ptr dword,n:dword, key:dword
+
+mov esi,parr
+mov edi,key
+mov ecx,n ; right
+dec ecx
+mov ebx,0 ; left
+l1:
+cmp ebx,ecx
+jg notfound
+mov eax,ebx
+add eax,ecx
+shr eax,1 ; mid = (first + last)/2
+cmp edi,[esi+eax*4]
+jg greater
+jl lessthan
+jmp done
+greater:
+add ebx,eax
+inc ebx
+jmp l1
+lessthan:
+mov ecx,eax
+dec eax
+jmp l1
+
+notfound:
+mov eax,-1
+done:
+
+ret 
+binarysearch endp
+
+
+end main

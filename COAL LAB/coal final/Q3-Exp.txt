@@ -1,0 +1,169 @@
+
+include Irvine32.inc
+Validate proto,pname:ptr dword,target:ptr byte,lNames:dword
+DisplaySumR proto,parr:dword,r1:dword,c1:dword
+update proto,parr:dword,r1:dword,c1:dword
+.data
+arr DWORD 20,30,40
+    DWORD 15,25,30
+    DWORD 10,20,25
+    DWORD 40,30,20
+row = 4
+col = 3
+
+name1 Byte "Yash",0
+name2 byte"Qasim",0
+name3 byte "Mahboor",0
+names dword offset name1,offset name2,offset name3
+msg byte "Enter Name: ";
+sname byte 20 dup(0)
+
+.code
+main proc
+
+invoke DisplaySumR,addr arr,row,col
+invoke update,addr arr,row,col
+
+mov ecx,row
+mov esi,offset arr
+outer:
+push ecx
+mov ecx,col
+inner:
+mov eax,[esi]
+call writedec
+mov al,' '
+call writechar
+add esi,type arr
+loop inner
+pop ecx
+call crlf
+loop outer
+
+
+
+
+mov edx,offset msg
+call writestring
+mov edx,offset sname
+mov ecx,lengthof sname-1
+call readstring
+
+invoke Validate,addr names,addr sname,lengthof names
+
+    exit
+main endp 
+
+
+update proc uses esi edi ecx ebx edx,parr:dword,r1:dword,c1:dword
+local sum:dword
+mov esi,parr
+mov ecx,0 ;i
+outer:
+cmp ecx,r1
+jae done
+mov sum,0
+
+mov edx,0 ;j
+inner:
+cmp edx,c1
+jae checkTh
+
+mov eax,ecx
+imul eax,c1
+add eax,edx
+shl eax,2
+
+mov ebx,[esi+eax]
+add sum,ebx
+
+inc edx
+jmp inner
+checkTh:
+mov eax,sum
+cmp eax,80
+jae nextR
+mov eax,ecx
+imul eax,c1
+shl eax,2
+mov ebx,10
+add [esi+eax],ebx
+nextR:
+inc ecx
+jmp outer
+done:
+ret
+update endp
+
+
+DisplaySumR proc uses esi edi ecx ebx edx,parr:dword,r1:dword,c1:dword
+local sum:dword
+mov esi,parr
+mov ecx,0 ;i
+outer:
+cmp ecx,r1
+jae done
+mov sum,0
+
+mov edx,0 ;j
+inner:
+cmp edx,c1
+jae nextR
+
+mov eax,ecx
+imul eax,c1
+add eax,edx
+shl eax,2
+
+mov ebx,[esi+eax]
+add sum,ebx
+
+inc edx
+jmp inner
+nextR:
+mov eax,sum
+call writedec
+call crlf
+inc ecx
+jmp outer
+done:
+
+ret
+DisplaySumR endp
+
+Validate proc uses esi edi ecx ebx edx,pname:ptr dword,target:ptr byte,lNames:dword
+
+mov ebx,0
+mov esi,pname
+check:
+cmp ebx,lNames
+jae NotF
+mov edi,[esi]
+mov edx,target
+compare:
+mov al,[edi]
+cmp al,[edx]
+jne nextname
+
+cmp al,0
+je found
+
+inc edi
+inc edx
+jmp compare
+nextname:
+add esi,type pname
+inc ebx
+jmp check
+
+found:
+mov eax,ebx
+call writedec
+jmp done
+
+NotF:
+
+done:
+ret
+Validate endp
+end main
