@@ -250,7 +250,13 @@ Node *BuildBalancedBST(int *arr, int l, int h)
     root->right = BuildBalancedBST(arr, mid + 1, h);
     return root;
 }
-
+int countNodes(Node *root){
+	if(root == NULL){
+		return 0;
+	}
+	return 1+countNodes(root->left)+countNodes(root->right);
+	
+}
 Node *BalancedBST(Node *root)
 {
     int n = leaf(root) + Internal(root);
