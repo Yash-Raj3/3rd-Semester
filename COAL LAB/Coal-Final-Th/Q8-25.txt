@@ -1,0 +1,46 @@
+include irvine32.inc
+
+.data 
+Array1 DWORD 2,4,6,8,9,1,2,3,4,5 
+.code
+main proc
+push offset Array1
+push lengthof Array1
+call RecursiveSum
+call Writedec
+exit
+main endp
+RecursiveSum proc
+push ebp
+mov ebp,esp
+sub esp,4
+mov ecx,[ebp+8]
+cmp ecx,0
+jbe base
+mov esi,[ebp+12]
+mov eax,[esi]
+test eax,1
+jnz base
+mov [ebp-4],eax
+add esi,4
+push esi
+dec ecx
+push ecx
+call RecursiveSum
+mov ebx,[ebp-4]
+add eax,ebx
+jmp done
+base:
+mov eax,0
+
+done:
+mov esp,ebp
+pop ebp
+ret 8
+RecursiveSum endp
+
+
+
+end main
+		
+

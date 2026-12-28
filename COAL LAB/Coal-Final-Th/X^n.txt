@@ -1,0 +1,39 @@
+include irvine32.inc
+.data 
+x dword 2
+n dword 5
+
+.code
+main proc
+push n
+push x
+call pow
+call writedec
+
+exit
+main endp 
+
+pow proc
+push ebp
+mov ebp,esp
+
+mov ecx,[ebp+12]
+cmp ecx,0
+jle base
+
+dec ecx
+push ecx
+push dword ptr[ebp+8]
+call pow
+mul dword ptr[ebp+8]
+jmp done
+base:
+mov eax,1
+done:
+mov esp,ebp
+pop ebp
+ret 8
+pow endp
+end main
+		
+

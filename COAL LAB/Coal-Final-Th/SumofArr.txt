@@ -1,0 +1,39 @@
+include irvine32.inc
+
+.data 
+arr dword 1,2,3,4,5
+.code
+main proc
+push offset arr
+push lengthof arr
+call sum
+call writedec
+exit
+main endp
+sum proc
+push ebp
+mov ebp,esp
+mov ecx,[ebp+8]
+cmp ecx,0
+jbe base
+dec ecx
+mov eax,[ebp+12]
+add eax,4
+push eax
+push ecx
+call sum
+mov esi,[ebp+12]
+add eax,[esi]
+jmp done
+
+base:
+mov eax,0
+done:
+
+mov esp,ebp
+pop ebp
+ret 8
+sum endp
+end main
+		
+

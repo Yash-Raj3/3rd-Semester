@@ -1,0 +1,38 @@
+include irvine32.inc
+.data 
+
+n dword 5
+.code
+main proc
+
+push n
+call Fibonacci
+call writedec
+
+exit
+main endp
+Fibonacci proc
+push ebp
+mov ebp,esp
+mov eax,[ebp+8]
+cmp eax,1
+jbe done
+dec eax
+push eax
+call Fibonacci
+push eax
+mov eax,[ebp+8]
+sub eax,2
+push eax
+call Fibonacci
+pop ebx
+add eax,ebx
+done:
+mov esp,ebp
+pop ebp
+ret 4
+Fibonacci endp
+
+end main
+		
+

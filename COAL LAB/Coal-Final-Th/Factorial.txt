@@ -1,0 +1,42 @@
+include irvine32.inc
+.data 
+msg byte "Enter Number: ",0
+
+.code
+ main proc
+ mov edx,offset msg
+ call writestring
+call readint
+push eax
+call fact
+call writedec
+
+
+
+
+	exit
+	main endp 
+fact proc
+push ebp
+mov ebp,esp
+
+mov eax,[ebp+8]
+cmp eax,1
+jle base
+dec eax
+push eax
+call fact
+mov edx,0
+mov ebx,[ebp+8]
+mul ebx
+jmp done
+base:
+mov eax,1
+done:
+mov esp,ebp
+pop ebp
+ret 4
+fact endp
+	end main
+		
+

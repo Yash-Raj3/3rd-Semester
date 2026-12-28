@@ -1,0 +1,327 @@
+1. Pointers, Arrays and Dynamic Memory
+1. Swap using pointers
+2. Dynamic array creation
+3. Dynamic array resizing
+4. Dynamic array insertion
+5. Dynamic array deletion
+6. Dynamic array searching
+7. Dynamic array copying
+8. Dynamic 2D array creation
+9. Jagged array creation
+10. Copy constructor
+11. Assignment operator
+12. Destructor
+2. Searching
+1. Linear Search
+2. Binary Search (Iterative)
+3. Binary Search (Recursive)
+4. First Occurrence
+5. Last Occurrence
+6. Lower Bound
+7. Upper Bound
+8. Search in Rotated Array
+3. Elementary Sorting
+1. Bubble Sort
+2. Optimized Bubble Sort
+3. Selection Sort
+4. Insertion Sort
+5. Shell Sort
+6. Comb Sort
+4. Singly Linked List
+1. Create Node
+2. Insert at Beginning
+3. Insert at End
+4. Insert at Position
+5. Insert Before Value
+6. Insert After Value
+7. Delete from Beginning
+8. Delete from End
+9. Delete by Position
+10. Delete by Value
+11. Search
+12. Count Nodes
+13. Find Middle Node
+14. Reverse Iteratively
+15. Reverse Recursively
+16. Find Nth Node from End
+17. Detect Cycle
+18. Find Cycle Starting Point
+19. Remove Cycle
+20. Merge Two Sorted Lists
+21. Remove Duplicates
+22. Find Intersection
+5. Doubly Linked List
+1. Insert at Beginning
+2. Insert at End
+3. Insert at Position
+4. Delete from Beginning
+5. Delete from End
+6. Delete by Value
+7. Forward Traversal
+8. Backward Traversal
+9. Reverse List
+10. Search
+11. Count Nodes
+12. Merge Two Sorted Lists
+13. Swap Two Nodes
+6. Circular Singly Linked List
+1. Create Circular List
+2. Insert at Beginning
+3. Insert at End
+4. Insert at Position
+5. Delete from Beginning
+6. Delete from End
+7. Delete by Value
+8. Search
+9. Count Nodes
+10. Display Circular List
+11. Reverse Circular List
+12. Split Circular List
+13. Josephus Problem
+7. Circular Doubly Linked List
+1. Insert at Beginning
+2. Insert at End
+3. Insert at Position
+4. Delete from Beginning
+5. Delete from End
+6. Delete by Position
+7. Delete by Value
+8. Forward Traversal
+9. Backward Traversal
+10. Search
+11. Count Nodes
+12. Reverse Circular List
+13. Merge Two Circular Lists
+8. Stack – Array
+1. Push
+2. Pop
+3. Peek
+4. IsEmpty
+5. IsFull
+6. Display
+7. Reverse String
+8. Balanced Parentheses
+9. Decimal to Binary
+10. Two Stacks in One Array
+9. Stack – Linked List
+1. Push
+2. Pop
+3. Peek
+4. IsEmpty
+5. Display
+6. Reverse Stack
+7. Sort Stack
+8. Minimum Element Stack
+10. Expression Conversion and Evaluation
+1. Operator Precedence
+2. Operator Associativity
+3. Infix to Postfix
+4. Infix to Prefix
+5. Postfix Evaluation
+6. Prefix Evaluation
+7. Parentheses Validation
+8. Expression Evaluation
+11. Queue – Array
+1. Enqueue
+2. Dequeue
+3. Front
+4. Rear
+5. IsEmpty
+6. IsFull
+7. Display
+8. Circular Queue
+9. Deque
+10. Reverse Queue
+11. Reverse First K Elements
+12. Priority Queue
+12. Queue – Linked List
+1. Enqueue
+2. Dequeue
+3. Front
+4. Rear
+5. IsEmpty
+6. Display
+7. Reverse Queue
+8. Queue Using Two Stacks
+9. Stack Using Two Queues
+13. Recursion
+1. Factorial
+2. Fibonacci
+3. Sum of N Numbers
+4. Sum of Array
+5. Maximum of Array
+6. Power of Number
+7. GCD
+8. Reverse String
+9. Palindrome Check
+10. Sum of Digits
+11. Binary to Decimal
+12. Recursive Binary Search
+13. Tower of Hanoi
+14. McCarthy 91
+14. Backtracking
+1. Generate Binary Strings
+2. Generate Subsets
+3. Generate Permutations
+4. Subset Sum
+5. Equal Partition
+6. Generate Valid Parentheses
+7. Word Break
+8. N-Queens
+9. Rat in a Maze
+10. All Paths in a Grid
+11. Combination Sum
+15. Advanced Sorting
+1. Quick Sort
+2. Partition Function
+3. Merge Sort
+4. Merge Function
+5. Count Inversions
+6. Counting Sort
+7. Radix Sort
+8. Heap Sort
+16. Binary Trees
+1. Create Binary Tree
+2. Preorder Traversal
+3. Inorder Traversal
+4. Postorder Traversal
+5. Level Order Traversal
+6. Count Nodes
+7. Count Leaf Nodes
+8. Count Internal Nodes
+9. Find Height
+10. Find Maximum
+11. Search
+12. Mirror Tree
+13. Check Identical Trees
+14. Check Balanced Tree
+15. Find Diameter
+16. Lowest Common Ancestor
+17. Binary Search Trees
+1. Insert
+2. Search
+3. Find Minimum
+4. Find Maximum
+5. Inorder
+6. Preorder
+7. Postorder
+8. Level Order
+9. Delete Leaf Node
+10. Delete Node with One Child
+11. Delete Node with Two Children
+12. Find Height
+13. Find Kth Smallest
+14. Find Kth Largest
+15. Validate BST
+16. Find Predecessor
+17. Find Successor
+18. Lowest Common Ancestor
+19. Construct BST from Preorder
+18. AVL Trees
+1. Calculate Height
+2. Calculate Balance Factor
+3. Right Rotation (LL)
+4. Left Rotation (RR)
+5. Left-Right Rotation (LR)
+6. Right-Left Rotation (RL)
+7. AVL Insertion
+8. AVL Deletion
+9. AVL Searching
+10. Update Heights
+19. Heaps
+1. Insert into Max Heap
+2. Insert into Min Heap
+3. Heapify Up
+4. Heapify Down
+5. Delete Root
+6. Delete Arbitrary Element
+7. Build Max Heap
+8. Build Min Heap
+9. Heap Sort
+10. Find Kth Largest
+11. Find Kth Smallest
+12. Merge Two Heaps
+13. Running Median
+14. Merge K Sorted Arrays
+20. Priority Queue
+1. Insert
+2. Delete Highest Priority
+3. Peek
+4. IsEmpty
+5. IsFull
+6. Handle Equal Priorities
+7. Maintain Arrival Order
+8. Implement Using Array
+9. Implement Using Linked List
+10. Implement Using Heap
+21. Graph Representation
+1. Create Adjacency Matrix
+2. Create Adjacency List
+3. Add Edge
+4. Delete Edge
+5. Display Graph
+6. Calculate Degree
+7. Calculate Indegree
+8. Calculate Outdegree
+9. Find Neighbours
+10. Count Edges
+11. Check Connectivity
+22. BFS
+1. BFS Traversal
+2. BFS for Disconnected Graph
+3. Find Shortest Distance
+4. Find Shortest Path
+5. Count Connected Components
+6. Check Path Existence
+23. DFS
+1. Recursive DFS
+2. Iterative DFS
+3. DFS for Disconnected Graph
+4. Count Connected Components
+5. Detect Undirected Cycle
+6. Detect Directed Cycle
+7. Topological Sorting
+8. Find Bridges
+9. Find Articulation Points
+24. Dijkstra
+1. Initialize Distance Array
+2. Initialize Parent Array
+3. Find Minimum Distance Vertex
+4. Relax Edges
+5. Update Distances
+6. Dijkstra Using Adjacency Matrix
+7. Dijkstra Using Adjacency List
+8. Reconstruct Shortest Path
+25. Prim
+1. Initialize Key Array
+2. Initialize Parent Array
+3. Find Minimum Key Vertex
+4. Update Neighbour Keys
+5. Prim Using Adjacency Matrix
+6. Prim Using Adjacency List
+7. Display MST
+8. Calculate MST Cost
+26. Kruskal
+1. Sort Edges
+2. DSU Initialization
+3. Find Operation
+4. Union Operation
+5. Path Compression
+6. Union by Rank
+7. Cycle Detection
+8. Kruskal Algorithm
+9. Display MST
+10. Calculate MST Cost
+27. Hashing
+1. Hash Function
+2. Insert
+3. Search
+4. Delete
+5. Linear Probing
+6. Quadratic Probing
+7. Double Hashing
+8. Separate Chaining
+9. Tombstone Handling
+10. Calculate Load Factor
+11. Rehashing
+12. Handle Duplicate Keys

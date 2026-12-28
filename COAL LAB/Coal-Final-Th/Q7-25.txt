@@ -1,0 +1,35 @@
+include irvine32.inc
+.data 
+Destination BYTE "abcdef", 0
+Source      BYTE "cfde", 0
+count dword 0
+.code
+ main proc
+ cld
+ mov esi, OFFSET Source
+mov ecx, lengthof Source-1
+
+L1:
+push ecx
+mov ecx, lengthof Destination-1
+
+mov edi, OFFSET Destination
+lodsb
+repne scasb
+pop ecx
+jnz done
+inc count
+
+loop l1
+done:
+cmp count,lengthof Source-1
+jne NotEqual
+mov eax,count
+call WriteInt
+NotEqual:
+
+	exit
+	main endp 
+	end main
+		
+
